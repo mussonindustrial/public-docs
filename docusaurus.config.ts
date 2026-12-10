@@ -14,6 +14,7 @@ const config: Config = {
   tagline: 'Public Documentation',
   url: 'https://docs.mussonindustrial.com',
   baseUrl: '/',
+  trailingSlash: true,
   onBrokenLinks: 'throw',
   markdown: {
     hooks: {
