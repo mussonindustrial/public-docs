@@ -18,6 +18,7 @@ export function generateDocs(
   const docSets = listDocSets(catalog)
   const docSetIds = docSets.map((docSet) => docSet.id)
   const manifests: DocSetManifest[] = []
+  rmSync(join(siteDirectory, 'generated/static/embr'), { recursive: true, force: true })
 
   for (const docSet of docSets) {
     const pluginId = docsPluginId(docSet)

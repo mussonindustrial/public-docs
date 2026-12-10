@@ -6,6 +6,7 @@ import { parsePreviewRefs } from './docs/preview-refs.ts'
 import { prepareEmbrRepository } from './embr-repository.ts'
 import { createGit } from './git.ts'
 import { fetchGitHubReleases } from './github.ts'
+import { writeReferences } from './reference/write-references.ts'
 
 const githubRepository = 'mussonindustrial/embr'
 const siteDirectory = resolve('.')
@@ -15,6 +16,7 @@ const git = createGit(prepareEmbrRepository())
 const githubReleases = await fetchGitHubReleases(githubRepository, process.env.GITHUB_TOKEN)
 const catalog = buildCatalog(git, githubReleases)
 const docSets = generateDocs(git, catalog, siteDirectory, parsePreviewRefs(process.env.EMBR_DOCS_PREVIEW))
+await writeReferences({ catalog, token: process.env.GITHUB_TOKEN }, docSets, siteDirectory)
 
 mkdirSync(outputDirectory, { recursive: true })
 writeFileSync(join(outputDirectory, 'catalog.json'), JSON.stringify(catalog, null, 2))

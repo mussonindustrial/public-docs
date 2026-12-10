@@ -15,6 +15,7 @@ const config: Config = {
   url: 'https://docs.mussonindustrial.com',
   baseUrl: '/',
   trailingSlash: true,
+  staticDirectories: ['static', 'generated/static'],
   onBrokenLinks: 'throw',
   markdown: {
     hooks: {

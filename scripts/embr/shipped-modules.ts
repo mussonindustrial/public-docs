@@ -1,18 +1,31 @@
 import type { GitHubAsset } from './github.ts'
 import type { ModuleDownload, ModuleSummary } from './types.ts'
 
-export type ShippedModule = {
+export type ModuleFileName = {
   assetModule: string
   version: string
+}
+
+export type ShippedModule = ModuleFileName & {
   asset: GitHubAsset
 }
 
-const moduleAssetPattern = /^Embr-(.+)-Ignition[^-]+-(.+)\.modl$/
+const moduleFileNamePattern = /^Embr-(.+)-Ignition[^-]+-(.+)\.modl$/
+
+export function parseModuleFileName(fileName: string): ModuleFileName | null {
+  const match = moduleFileNamePattern.exec(fileName)
+  return match ? { assetModule: match[1], version: match[2] } : null
+}
+
+export function isFileForModule(fileName: ModuleFileName, module: ModuleSummary): boolean {
+  const assetModule = fileName.assetModule.toLowerCase()
+  return assetModule === module.id || module.name.toLowerCase().includes(assetModule)
+}
 
 export function parseShippedModules(assets: GitHubAsset[]): ShippedModule[] {
   return assets.flatMap((asset) => {
-    const match = moduleAssetPattern.exec(asset.name)
-    return match ? [{ assetModule: match[1], version: match[2], asset }] : []
+    const fileName = parseModuleFileName(asset.name)
+    return fileName ? [{ ...fileName, asset }] : []
   })
 }
 
@@ -20,10 +33,7 @@ export function identifyShippedModule(
   shipped: ShippedModule,
   knownModules: ModuleSummary[],
 ): ModuleSummary {
-  const assetModule = shipped.assetModule.toLowerCase()
-  const module = knownModules.find(
-    ({ id, name }) => id === assetModule || name.toLowerCase().includes(assetModule),
-  )
+  const module = knownModules.find((candidate) => isFileForModule(shipped, candidate))
   if (!module) {
     throw new Error(`No Embr module matches release asset ${shipped.asset.name}`)
   }

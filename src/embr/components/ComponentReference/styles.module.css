@@ -1,0 +1,28 @@
+.table {
+  display: table;
+  width: 100%;
+  font-size: 0.875rem;
+}
+
+.name {
+  white-space: nowrap;
+}
+
+.type {
+  white-space: nowrap;
+  color: var(--ifm-color-emphasis-700);
+}
+
+.values {
+  margin-top: 0.25rem;
+  color: var(--ifm-color-emphasis-700);
+}
+
+.variant summary {
+  cursor: pointer;
+  margin-bottom: 0.5rem;
+}
+
+.tooltip {
+  color: var(--ifm-color-emphasis-700);
+}
