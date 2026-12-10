@@ -1,7 +1,9 @@
 import type { Git } from '../git.ts'
 import type { Catalog, Release } from '../types.ts'
 import { coreDocSet } from './doc-sets.ts'
-import { readDocsTreeHash } from './docs-tree.ts'
+import type { DocSource } from './doc-sources.ts'
+import { hasDocs, readDocsTreeHash, readModuleVersion } from './docs-tree.ts'
+import type { PreviewSources } from './preview-sources.ts'
 import type { DocSet, DocVersion } from './types.ts'
 import { groupUnchangedSnapshots, type DocSnapshot, type DocSnapshotGroup } from './version-groups.ts'
 
@@ -11,14 +13,14 @@ export function selectDocVersions(
   git: Git,
   catalog: Catalog,
   docSet: DocSet,
-  previewRefs: Map<string, string>,
+  previewSources: PreviewSources,
 ): DocVersion[] {
   return catalog.lines.flatMap((line) => {
     const groups: VersionGroup[] = groupUnchangedSnapshots(releasedSnapshots(git, catalog, docSet, line)).map(
       (group) => ({ ...group, preview: false }),
     )
-    const previewRef = previewRefs.get(line)
-    const preview = previewRef ? previewGroup(git, docSet, previewRef) : null
+    const previewSource = previewSources.get(line)
+    const preview = previewSource ? previewGroup(previewSource, docSet) : null
     if (preview) groups.push(preview)
     return groups.map((group, index) => toDocVersion(line, group, index === groups.length - 1)).reverse()
   })
@@ -34,11 +36,10 @@ function releasedSnapshots(git: Git, catalog: Catalog, docSet: DocSet, line: str
     })
 }
 
-function previewGroup(git: Git, docSet: DocSet, ref: string): VersionGroup | null {
-  if (!readDocsTreeHash(git, ref, docSet)) return null
-  const packageSpec = `${ref}:modules/${docSet.id}/package.json`
-  const packageJson = git.readFiles([packageSpec]).get(packageSpec)
-  return { ref, versions: packageJson ? [JSON.parse(packageJson).version] : [], preview: true }
+function previewGroup(source: DocSource, docSet: DocSet): VersionGroup | null {
+  if (!hasDocs(source, docSet)) return null
+  const version = readModuleVersion(source, docSet)
+  return { ref: source.ref, versions: version ? [version] : [], preview: true }
 }
 
 function releasedVersion(release: Release, docSet: DocSet) {
