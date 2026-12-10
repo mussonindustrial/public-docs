@@ -4,6 +4,7 @@ import type { ScriptFunctionPageData } from '../../../../scripts/embr/reference/
 import { BundleHtml } from './BundleHtml'
 import { ParameterTable } from './ParameterTable'
 import { ScopeList } from './ScopeList'
+import { scriptFunctionCalls } from './script-function-calls'
 
 type ScriptFunctionProps = {
   module: string
@@ -19,12 +20,11 @@ export default function ScriptFunction({ module, name, scriptFunction }: ScriptF
       </Admonition>
     )
   }
-  const parameterNames = scriptFunction.parameters.map((parameter) => parameter.name).join(', ')
   return (
     <>
       {scriptFunction.deprecation && <Admonition type="caution">{scriptFunction.deprecation}</Admonition>}
       {scriptFunction.description && <BundleHtml as="p" html={scriptFunction.description} />}
-      <CodeBlock language="python">{`${module}.${name}(${parameterNames})`}</CodeBlock>
+      <CodeBlock language="python">{scriptFunctionCalls(`${module}.${name}`, scriptFunction)}</CodeBlock>
       {scriptFunction.parameters.length > 0 && <ParameterTable parameters={scriptFunction.parameters} />}
       {scriptFunction.returns && (
         <p>

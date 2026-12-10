@@ -72,6 +72,7 @@ export type ScriptFunctionReference = {
   name: string
   description: string | null
   parameters: ScriptParameterReference[]
+  overloads?: string[][]
   returns: { type: string; description: string | null } | null
   deprecation: string | null
 }
