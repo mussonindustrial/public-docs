@@ -18,7 +18,8 @@
     "clean-api-docs:version": "docusaurus clean-api-docs:version",
     "gen-all": "docusaurus gen-api-docs all",
     "clean-all": "docusaurus clean-api-docs all",
-    "re-gen": "npm clean-all && npm gen-all"
+    "re-gen": "npm clean-all && npm gen-all",
+    "embr:catalog": "node scripts/embr/build-catalog.ts"
   },
   "dependencies": {
     "@docusaurus/core": "3.6.1",
