@@ -1,17 +1,12 @@
-import { createHash } from 'node:crypto'
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
-import { join, resolve } from 'node:path'
+const downloads = new Map<string, Promise<Uint8Array>>()
 
-const cacheDirectory = resolve('generated/embr/downloads')
+export function downloadOnce(url: string, token?: string): Promise<Uint8Array> {
+  if (!downloads.has(url)) downloads.set(url, download(url, token))
+  return downloads.get(url)!
+}
 
-export async function downloadOnce(url: string, token?: string): Promise<Uint8Array> {
-  const cachePath = join(cacheDirectory, createHash('sha256').update(url).digest('hex'))
-  if (existsSync(cachePath)) return readFileSync(cachePath)
-
+async function download(url: string, token?: string) {
   const response = await fetch(url, { headers: token ? { Authorization: `Bearer ${token}` } : {} })
   if (!response.ok) throw new Error(`Download failed (${response.status}): ${url}`)
-  const content = new Uint8Array(await response.arrayBuffer())
-  mkdirSync(cacheDirectory, { recursive: true })
-  writeFileSync(cachePath, content)
-  return content
+  return new Uint8Array(await response.arrayBuffer())
 }
