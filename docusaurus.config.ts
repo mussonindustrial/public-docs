@@ -13,7 +13,14 @@ const config: Config = {
   url: 'https://docs.mussonindustrial.com',
   baseUrl: '/',
   onBrokenLinks: 'throw',
-  onBrokenMarkdownLinks: 'warn',
+  markdown: {
+    hooks: {
+      onBrokenMarkdownLinks: 'warn',
+    },
+  },
+  future: {
+    v4: true,
+  },
   favicon: 'img/favicon.ico',
 
   i18n: {
@@ -54,7 +61,7 @@ const config: Config = {
     ] satisfies PluginConfig,
   ],
 
-  themes: ['docusaurus-theme-openapi-docs', '@docusaurus/theme-search-algolia'], // exports ApiItem and ApiDemoPanel
+  themes: ['@docusaurus/theme-search-algolia'],
   themeConfig: {
       navbar: {
         title: 'Musson Industrial',
@@ -145,44 +152,8 @@ const config: Config = {
       prism: {
         theme: lightCodeTheme,
         darkTheme: darkCodeTheme,
-        additionalLanguages: ['python', "ruby", "csharp", "php", "java"],
+        additionalLanguages: ['python', 'java'],
       },
-      languageTabs: [
-        {
-          highlight: "bash",
-          language: "curl",
-          logoClass: "bash",
-        },
-        {
-          highlight: "python",
-          language: "python",
-          logoClass: "python",
-          variant: "http.client",
-        },
-        {
-          highlight: "go",
-          language: "go",
-          logoClass: "go",
-        },
-        {
-          highlight: "javascript",
-          language: "nodejs",
-          logoClass: "nodejs",
-          variant: "request",
-        },
-        {
-          highlight: "csharp",
-          language: "csharp",
-          logoClass: "csharp",
-          variant: "httpclient",
-        },
-        {
-          highlight: "java",
-          language: "java",
-          logoClass: "java",
-          variant: "unirest",
-        },
-      ],
       docs: {
         sidebar: {
           autoCollapseCategories: true,
