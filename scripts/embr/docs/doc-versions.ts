@@ -47,14 +47,12 @@ function releasedVersion(release: Release, docSet: DocSet) {
 }
 
 function toDocVersion(line: string, group: VersionGroup, latest: boolean): DocVersion {
-  const first = group.versions[0]
-  const last = group.versions.at(-1)!
-  const range = first === last ? first : `${first} – ${last}`
+  const range = versionRange(group.versions)
   return {
-    name: latest ? line : `${line}-${first}`,
-    path: latest ? line : `${line}/${first}`,
+    name: latest ? line : `${line}-${group.versions[0]}`,
+    path: latest ? line : `${line}/${group.versions[0]}`,
     line,
-    label: group.preview ? `${range} preview` : range,
+    label: group.preview ? previewLabel(range) : range!,
     moduleVersions: group.versions,
     sourceRef: group.ref,
     editBranch: group.preview ? group.ref : `${line}/main`,
@@ -66,7 +64,7 @@ function toDocVersion(line: string, group: VersionGroup, latest: boolean): DocVe
 function versionRange(versions: string[]) {
   const [first, last] = [versions[0], versions.at(-1)]
   if (!first) return null
-  return first === last ? first : `${first} � ${last}`
+  return first === last ? first : `${first} – ${last}`
 }
 
 const previewLabel = (range: string | null) => (range ? `${range} preview` : 'Preview')
