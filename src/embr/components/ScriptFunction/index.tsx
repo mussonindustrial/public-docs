@@ -4,7 +4,7 @@ import type { ScriptFunctionPageData } from '../../../../scripts/embr/reference/
 import { BundleHtml } from './BundleHtml'
 import { ParameterTable } from './ParameterTable'
 import { ScopeList } from './ScopeList'
-import { scriptFunctionCalls } from './script-function-calls'
+import { requiresNamedArguments, scriptFunctionCalls } from './script-function-calls'
 
 type ScriptFunctionProps = {
   module: string
@@ -25,6 +25,9 @@ export default function ScriptFunction({ module, name, scriptFunction }: ScriptF
       {scriptFunction.deprecation && <Admonition type="caution">{scriptFunction.deprecation}</Admonition>}
       {scriptFunction.description && <BundleHtml as="p" html={scriptFunction.description} />}
       <CodeBlock language="python">{scriptFunctionCalls(`${module}.${name}`, scriptFunction)}</CodeBlock>
+      {requiresNamedArguments(scriptFunction) && (
+        <Admonition type="info">This function must be called with named arguments.</Admonition>
+      )}
       {scriptFunction.parameters.length > 0 && <ParameterTable parameters={scriptFunction.parameters} />}
       {scriptFunction.returns && (
         <p>

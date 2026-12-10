@@ -4,6 +4,7 @@ import { join } from 'node:path'
 import type { DocSetManifest, DocVersion } from '../../scripts/embr/docs/types'
 import { embrRoutes } from '../../src/embr/routes'
 import { remarkReference } from './remark-reference'
+import { homeFirstSidebarItems } from './sidebar-items'
 
 const manifestPath = 'generated/embr/docs.json'
 const embrRepository = 'https://github.com/mussonindustrial/embr'
@@ -44,6 +45,7 @@ function docSetPlugin(docSet: DocSetManifest): PluginConfig {
       editUrl: ({ version, docPath }: { version: string; docPath: string }) =>
         editUrl(docSet, versionsByName.get(version)!, docPath),
       sidebarCollapsible: true,
+      sidebarItemsGenerator: homeFirstSidebarItems,
       remarkPlugins: [remarkReference],
     },
   ]

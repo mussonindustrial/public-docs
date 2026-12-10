@@ -45,18 +45,6 @@ const config: Config = {
         showLastUpdateTime: true,
       }
     ] satisfies PluginConfig,
-    [
-      '@docusaurus/plugin-content-docs',
-      {
-        id: 'ignition-modules',
-        path: 'ignition-modules',
-        routeBasePath: 'ignition',
-        sidebarPath: './ignition-modules/sidebars.ts',
-        sidebarCollapsible: true,
-        showLastUpdateAuthor: true,
-        showLastUpdateTime: true,
-      }
-    ],
     embrCatalogPlugin,
     ...embrDocsPlugins(__dirname),
     [
@@ -81,27 +69,8 @@ const config: Config = {
         hideOnScroll: true,
         items: [
           {
-            type: 'dropdown',
-            label: 'Ignition Modules',
+            type: 'custom-embrModuleDropdown',
             position: 'left',
-            items: [
-              {
-                label: 'BarTender Drivers',
-                to: 'ignition/bartender'
-              },
-              {
-                label: 'Embr Charts',
-                to: '/embr/charts/'
-              },
-              {
-                label: 'Embr Periscope',
-                to: '/embr/periscope/'
-              },
-              {
-                label: 'Embr Thermodynamics',
-                to: '/embr/thermo/'
-              }
-            ],
           },
           {
             type: 'custom-embrPlatformDropdown',
@@ -140,6 +109,10 @@ const config: Config = {
               {
                 label: 'Embr Periscope',
                 to: '/embr/periscope/'
+              },
+              {
+                label: 'Embr SNMP Drivers',
+                to: '/embr/snmp/'
               },
               {
                 label: 'Embr Thermodynamics',

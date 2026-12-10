@@ -5,6 +5,7 @@ import APITable from '@site/src/components/APITable';
 import Button from '@site/src/components/Button';
 import DocCardList from '@theme/DocCardList';
 import ModuleDownload from '@site/src/embr/components/ModuleDownload';
+import LicensePurchase from '@site/src/embr/components/LicensePurchase';
 import ComponentProperties from '@site/src/embr/components/ComponentReference/ComponentProperties';
 import ComponentEvents from '@site/src/embr/components/ComponentReference/ComponentEvents';
 import ComponentVariants from '@site/src/embr/components/ComponentReference/ComponentVariants';
@@ -18,6 +19,7 @@ export default {
   Button,
   DocCardList,
   ModuleDownload,
+  LicensePurchase,
   ComponentProperties,
   ComponentEvents,
   ComponentVariants,
