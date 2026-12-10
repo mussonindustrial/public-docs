@@ -13,10 +13,32 @@
 </div>
 
 ## About
-This repo is the source for Musson Industrial's public documentation site.
-Currently the site contains documentation for our Ignition modules, as well as the public OpenAPI documenation for our CDN.
+This repo is the source for Musson Industrial's public documentation site, covering our Ignition modules.
 
-The site is powered by [Docusaurus](https://github.com/facebook/docusaurus) and deployed to [CloudFlare Pages](https://pages.cloudflare.com/).
+The site is powered by [Docusaurus](https://github.com/facebook/docusaurus) and deployed to [Cloudflare Pages](https://pages.cloudflare.com/).
+
+## Building
+Requires Node 24.
+
+```sh
+npm install
+npm run build
+```
+
+`npm run build` fetches the [Embr](https://github.com/mussonindustrial/embr) repository into `generated/embr.git`, builds the release catalog behind the Embr downloads, releases and changelog pages, then builds the site.
+
+| Command | Purpose |
+| -- | -- |
+| `npm start` | Local dev server. Run `npm run embr:catalog` once first. |
+| `npm run build` | Release catalog and production build. |
+| `npm run serve` | Serve the production build. |
+| `npm run typecheck` | Type check the site and scripts. |
+| `npm run embr:catalog` | Rebuild the release catalog only. |
+
+| Variable | Purpose |
+| -- | -- |
+| `GITHUB_TOKEN` | Optional. Raises the GitHub API rate limit used to read Embr releases. |
+| `EMBR_REPOSITORY` | Optional. Path to a local Embr clone to use instead of fetching one. |
 
 ## Links
 -   [Musson Industrial](https://mussonindustrial.com/)

@@ -1,7 +1,9 @@
 {
   "extends": "@docusaurus/tsconfig",
   "compilerOptions": {
-    "baseUrl": "."
+    "baseUrl": ".",
+    "allowImportingTsExtensions": true,
+    "noEmit": true
   },
-  "exclude": [".docusaurus", "build", "scripts"]
+  "exclude": [".docusaurus", "build", "generated"]
 }
