@@ -2,6 +2,7 @@ import type { Plugin, PluginConfig } from '@docusaurus/types'
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import type { DocSetManifest, DocVersion } from '../../scripts/embr/docs/types'
+import { embrRoutes } from '../../src/embr/routes'
 import { remarkReference } from './remark-reference'
 
 const manifestPath = 'generated/embr/docs.json'
@@ -17,6 +18,14 @@ function docsManifestPlugin(manifest: DocSetManifest[]): PluginConfig {
     name: 'embr-docs-manifest',
     async contentLoaded({ actions }) {
       actions.setGlobalData(manifest)
+      for (const docSet of manifest) {
+        actions.addRoute({
+          path: embrRoutes.docSetHome(docSet.id),
+          component: '@site/src/embr/pages/DocSetHomePage',
+          exact: true,
+          props: { pluginId: docSet.pluginId },
+        })
+      }
     },
   })
 }

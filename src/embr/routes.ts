@@ -1,4 +1,5 @@
 export const embrRoutes = {
+  docSetHome: (docSetId: string) => `/embr/${docSetId}/`,
   downloads: '/embr/downloads',
   releases: '/embr/releases',
   release: (date: string) => `/embr/releases/${date}`,

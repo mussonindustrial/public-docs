@@ -91,15 +91,15 @@ const config: Config = {
               },
               {
                 label: 'Embr Charts',
-                to: 'ignition/embr-charts'
+                to: '/embr/charts/'
               },
               {
                 label: 'Embr Periscope',
-                to: 'ignition/embr-periscope'
+                to: '/embr/periscope/'
               },
               {
                 label: 'Embr Thermodynamics',
-                to: 'ignition/embr-thermodynamics'
+                to: '/embr/thermo/'
               }
             ],
           },
@@ -135,15 +135,15 @@ const config: Config = {
             items: [
               {
                 label: 'Embr Charts',
-                to: 'ignition/embr-charts'
+                to: '/embr/charts/'
               },
               {
                 label: 'Embr Periscope',
-                to: 'ignition/embr-periscope'
+                to: '/embr/periscope/'
               },
               {
                 label: 'Embr Thermodynamics',
-                to: 'ignition/embr-thermodynamics'
+                to: '/embr/thermo/'
               }
             ],
           },
