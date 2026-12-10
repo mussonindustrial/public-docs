@@ -1,22 +1,29 @@
-import styles from './styles.module.css'
+import styles from "./styles.module.css";
 
-const storeUrl = 'https://mussonindustrial.com/store/'
+const storeUrl = "https://mussonindustrial.com/store/";
 
 const licenseTerms = [
-  { title: 'Perpetual', detail: 'Buy once. The license never expires.' },
-  { title: 'Any Ignition version', detail: 'Keep it through gateway upgrades and new Ignition lines.' },
-  { title: 'Delivered by email', detail: 'Your license key arrives as soon as checkout finishes.' },
-]
+  { title: "Perpetual", detail: "Buy once. The license never expires." },
+  {
+    title: "Any Ignition version",
+    detail: "Keep it through gateway upgrades and new Ignition lines.",
+  },
+  {
+    title: "Delivered by email",
+    detail: "Your license key arrives as soon as checkout finishes.",
+  },
+];
 
 export default function LicensePurchase() {
   return (
     <section className={styles.card}>
       <div className={styles.header}>
         <div className={styles.eyebrow}>Commercial use</div>
-        <div className={styles.title}>Running Embr in production? License it.</div>
+        <div className={styles.title}>License Embr for production gateways</div>
         <p className={styles.summary}>
-          Every feature works without a license. A license removes the trial banner from your gateway and designer, and
-          it pays for the maintenance, testing and new releases your project depends on.
+          Every feature works without a license. A license removes the trial
+          banner from your gateway and designer, and it pays for maintenance,
+          testing and new releases.
         </p>
       </div>
       <ul className={styles.terms}>
@@ -36,10 +43,13 @@ export default function LicensePurchase() {
         <a className="button button--primary button--lg" href={storeUrl}>
           Purchase a License
         </a>
-        <a className={styles.secondary} href="https://mussonindustrial.com/contact-us">
-          Questions about licensing? Contact us.
+        <a
+          className={styles.secondary}
+          href="https://mussonindustrial.com/contact-us"
+        >
+          Contact us with licensing questions
         </a>
       </div>
     </section>
-  )
+  );
 }
