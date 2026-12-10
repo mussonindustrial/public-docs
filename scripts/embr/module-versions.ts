@@ -47,5 +47,4 @@ function readChangesFromTrustedTags(git: Git, releasesOldestFirst: Release[]) {
   return changes
 }
 
-const moduleVersionKey = (moduleId: string, line: string, version: string) =>
-  `${moduleId}|${line}|${version}`
+const moduleVersionKey = (moduleId: string, line: string, version: string) => `${moduleId}|${line}|${version}`

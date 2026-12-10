@@ -9,8 +9,7 @@ export type Git = {
 const maxBuffer = 256 * 1024 * 1024
 
 export function createGit(repository: string): Git {
-  const run = (...args: string[]) =>
-    execFileSync('git', ['-C', repository, ...args], { encoding: 'utf8', maxBuffer })
+  const run = (...args: string[]) => execFileSync('git', ['-C', repository, ...args], { encoding: 'utf8', maxBuffer })
 
   const readBlobs = (specs: string[]) => {
     const output = execFileSync('git', ['-C', repository, 'cat-file', '--batch'], {

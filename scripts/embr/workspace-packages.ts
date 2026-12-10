@@ -16,13 +16,9 @@ export function readWorkspacePackages(git: Git, tag: string): Map<string, Worksp
     .filter((path) => packageJsonPath.test(path) && !path.includes('node_modules'))
     .map((path) => path.replace(packageJsonPath, '$1').replace(/\/$/, ''))
 
-  const specFor = (directory: string, file: string) =>
-    `${tag}:${directory ? `${directory}/` : ''}${file}`
+  const specFor = (directory: string, file: string) => `${tag}:${directory ? `${directory}/` : ''}${file}`
   const files = git.readFiles(
-    directories.flatMap((directory) => [
-      specFor(directory, 'package.json'),
-      specFor(directory, 'CHANGELOG.md'),
-    ]),
+    directories.flatMap((directory) => [specFor(directory, 'package.json'), specFor(directory, 'CHANGELOG.md')]),
   )
 
   const packages = new Map<string, WorkspacePackage>()

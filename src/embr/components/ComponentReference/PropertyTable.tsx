@@ -25,7 +25,11 @@ export function PropertyTable({ schema, selection }: PropertyTableProps) {
       <tbody>
         {rows.map((row) => (
           <tr key={row.path}>
-            <td className={styles.name} style={{ paddingLeft: `${0.75 + row.depth * indentPerDepth}rem` }} title={row.path}>
+            <td
+              className={styles.name}
+              style={{ paddingLeft: `${0.75 + row.depth * indentPerDepth}rem` }}
+              title={row.path}
+            >
               <code>{row.name}</code>
             </td>
             <td className={styles.type}>

@@ -1,9 +1,4 @@
-import type {
-  ChangeKind,
-  ModuleSummary,
-  Release,
-  ReleasedModule,
-} from '../../scripts/embr/types'
+import type { ChangeKind, ModuleSummary, Release, ReleasedModule } from '../../scripts/embr/types'
 
 export type VersionBump = ChangeKind | 'initial'
 

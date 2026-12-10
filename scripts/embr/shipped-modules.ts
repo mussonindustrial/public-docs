@@ -29,10 +29,7 @@ export function parseShippedModules(assets: GitHubAsset[]): ShippedModule[] {
   })
 }
 
-export function identifyShippedModule(
-  shipped: ShippedModule,
-  knownModules: ModuleSummary[],
-): ModuleSummary {
+export function identifyShippedModule(shipped: ShippedModule, knownModules: ModuleSummary[]): ModuleSummary {
   const module = knownModules.find((candidate) => isFileForModule(shipped, candidate))
   if (!module) {
     throw new Error(`No Embr module matches release asset ${shipped.asset.name}`)

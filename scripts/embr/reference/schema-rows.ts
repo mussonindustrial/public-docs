@@ -57,7 +57,10 @@ function propertyRows(
     if (depth + 1 >= maxDepth || (property.$ref && seenRefs.has(property.$ref))) return [row]
     const nextSeen = property.$ref ? new Set([...seenRefs, property.$ref]) : seenRefs
     const child = nestedObject(root, target)
-    return [row, ...(child ? propertyRows(root, child.schema, `${path}${child.suffix}`, depth + 1, maxDepth, nextSeen) : [])]
+    return [
+      row,
+      ...(child ? propertyRows(root, child.schema, `${path}${child.suffix}`, depth + 1, maxDepth, nextSeen) : []),
+    ]
   })
 }
 

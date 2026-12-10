@@ -17,7 +17,18 @@ function syncManagedClone() {
     runGit('clone', '--bare', '--quiet', embrRemote, managedClonePath)
     return
   }
-  runGit('-C', managedClonePath, 'fetch', '--quiet', '--prune', '--prune-tags', '--force', 'origin', '+refs/heads/*:refs/heads/*', '+refs/tags/*:refs/tags/*')
+  runGit(
+    '-C',
+    managedClonePath,
+    'fetch',
+    '--quiet',
+    '--prune',
+    '--prune-tags',
+    '--force',
+    'origin',
+    '+refs/heads/*:refs/heads/*',
+    '+refs/tags/*:refs/tags/*',
+  )
 }
 
 const runGit = (...args: string[]) => execFileSync('git', args, { stdio: 'inherit' })

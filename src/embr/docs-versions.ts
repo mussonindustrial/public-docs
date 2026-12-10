@@ -1,8 +1,4 @@
-import {
-  useActiveDocContext,
-  useActivePluginAndVersion,
-  useVersions,
-} from '@docusaurus/plugin-content-docs/client'
+import { useActiveDocContext, useActivePluginAndVersion, useVersions } from '@docusaurus/plugin-content-docs/client'
 import { usePluginData } from '@docusaurus/useGlobalData'
 import type { DocSetManifest, DocVersion } from '../../scripts/embr/docs/types'
 import { isEmbrDocsPlugin } from './embr-docs'

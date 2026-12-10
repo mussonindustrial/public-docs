@@ -5,7 +5,9 @@ import { bumpBetween, compareVersions } from './semver'
 
 export function buildVersionEntries(catalog: Catalog): VersionEntry[] {
   const moduleNames = new Map(catalog.modules.map((module) => [module.id, module.name]))
-  const publishedAt = new Map(catalog.releases.map((release) => [`${release.line}|${release.date}`, release.publishedAt]))
+  const publishedAt = new Map(
+    catalog.releases.map((release) => [`${release.line}|${release.date}`, release.publishedAt]),
+  )
   const history = groupByModuleLine(catalog.moduleVersions)
 
   return catalog.moduleVersions.map((moduleVersion) => {

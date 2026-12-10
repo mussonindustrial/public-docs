@@ -1,13 +1,6 @@
 import { existsSync } from 'node:fs'
 import { join, sep } from 'node:path'
-import {
-  defaultImport,
-  expressionAttribute,
-  identifier,
-  type JsxElement,
-  type MdxNode,
-  nullLiteral,
-} from './mdx-nodes'
+import { defaultImport, expressionAttribute, identifier, type JsxElement, type MdxNode, nullLiteral } from './mdx-nodes'
 import { type ReferenceTag, referenceTags } from './reference-tags'
 
 type VFile = { path: string }

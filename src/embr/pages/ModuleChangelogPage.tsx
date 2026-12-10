@@ -11,9 +11,7 @@ export default function ModuleChangelogPage({ data }: { data: ModuleChangelogPag
     >
       <LineTabs items={data.lines}>
         {({ versions }) =>
-          versions.map((entry) => (
-            <VersionEntryCard key={entry.version} entry={entry} title={entry.version} />
-          ))
+          versions.map((entry) => <VersionEntryCard key={entry.version} entry={entry} title={entry.version} />)
         }
       </LineTabs>
     </EmbrPage>

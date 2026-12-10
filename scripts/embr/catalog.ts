@@ -16,9 +16,7 @@ export function buildCatalog(git: Git, githubReleases: Map<string, GitHubRelease
     return [readRelease(tag, githubRelease, taggedModules.get(tag.name)!, knownModules)]
   })
   return {
-    lines: [...new Set(releasesOldestFirst.map((release) => release.line))]
-      .sort(compareNumerically)
-      .reverse(),
+    lines: [...new Set(releasesOldestFirst.map((release) => release.line))].sort(compareNumerically).reverse(),
     modules: knownModules,
     releases: [...releasesOldestFirst].reverse(),
     moduleVersions: collectModuleVersions(git, releasesOldestFirst),

@@ -9,11 +9,13 @@ export function readRelease(
   taggedModules: ModuleSnapshot[],
   knownModules: ModuleSummary[],
 ): Release {
-  const modules = parseShippedModules(githubRelease.assets).map((shipped): ReleasedModule => ({
-    ...identifyShippedModule(shipped, knownModules),
-    version: shipped.version,
-    download: toModuleDownload(shipped.asset),
-  }))
+  const modules = parseShippedModules(githubRelease.assets).map(
+    (shipped): ReleasedModule => ({
+      ...identifyShippedModule(shipped, knownModules),
+      version: shipped.version,
+      download: toModuleDownload(shipped.asset),
+    }),
+  )
   return {
     ...tag,
     publishedAt: githubRelease.published_at,

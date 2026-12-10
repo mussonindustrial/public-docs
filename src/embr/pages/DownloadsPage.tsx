@@ -25,8 +25,8 @@ export default function DownloadsPage({ data }: { data: DownloadsPageData }) {
             <ul>
               {previous.map((release) => (
                 <li key={release.name}>
-                  <Link to={`${embrRoutes.release(release.date)}?line=${line}`}>{release.date}</Link>{' '}
-                  ({formatPublishedDate(release.publishedAt)})
+                  <Link to={`${embrRoutes.release(release.date)}?line=${line}`}>{release.date}</Link> (
+                  {formatPublishedDate(release.publishedAt)})
                 </li>
               ))}
             </ul>

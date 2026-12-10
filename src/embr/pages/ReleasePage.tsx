@@ -10,21 +10,14 @@ import { embrRoutes } from '../routes'
 
 export default function ReleasePage({ data }: { data: ReleasePageData }) {
   return (
-    <EmbrPage
-      title={`Embr ${data.date}`}
-      description={`Published ${formatPublishedDate(data.publishedAt)}.`}
-    >
+    <EmbrPage title={`Embr ${data.date}`} description={`Published ${formatPublishedDate(data.publishedAt)}.`}>
       <LineTabs items={data.lines}>
         {({ line, release, updates, unchanged }) => (
           <>
             <DownloadTable line={line} modules={release.modules} />
             <Heading as="h2">What changed</Heading>
             {updates.map((entry) => (
-              <VersionEntryCard
-                key={entry.moduleId}
-                entry={entry}
-                title={`${entry.moduleName} ${entry.version}`}
-              />
+              <VersionEntryCard key={entry.moduleId} entry={entry} title={`${entry.moduleName} ${entry.version}`} />
             ))}
             {unchanged.length > 0 && (
               <p>

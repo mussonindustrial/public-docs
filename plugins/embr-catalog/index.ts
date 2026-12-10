@@ -3,12 +3,7 @@ import type { Catalog } from '../../scripts/embr/types'
 import type { CatalogGlobalData } from '../../src/embr/page-types'
 import { embrRoutes } from '../../src/embr/routes'
 import { readCatalog } from './catalog-file'
-import {
-  toDownloadsPage,
-  toModuleChangelogPages,
-  toReleasePages,
-  toReleasesPage,
-} from './page-data'
+import { toDownloadsPage, toModuleChangelogPages, toReleasePages, toReleasesPage } from './page-data'
 import { buildVersionEntries } from './version-entries'
 
 const pageComponent = (name: string) => `@site/src/embr/pages/${name}`

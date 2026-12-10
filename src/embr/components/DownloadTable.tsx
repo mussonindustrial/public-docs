@@ -25,9 +25,7 @@ export function DownloadTable({ line, modules }: DownloadTableProps) {
           <tr key={module.id}>
             <td>{module.name}</td>
             <td className={styles.version}>
-              <Link to={embrRoutes.moduleVersion(module.id, line, module.version)}>
-                {module.version}
-              </Link>
+              <Link to={embrRoutes.moduleVersion(module.id, line, module.version)}>{module.version}</Link>
             </td>
             <td>
               <details className={styles.checksum}>

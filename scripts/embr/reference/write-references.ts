@@ -29,7 +29,12 @@ export async function writeReferences(sources: ReferenceSources, docSets: DocSet
   }
 }
 
-function publishReference(siteDirectory: string, docSet: DocSetManifest, version: DocVersion, reference: ModuleReference) {
+function publishReference(
+  siteDirectory: string,
+  docSet: DocSetManifest,
+  version: DocVersion,
+  reference: ModuleReference,
+) {
   const directory = join(siteDirectory, 'generated/static/embr', docSet.id, version.path)
   mkdirSync(directory, { recursive: true })
   writeFileSync(join(directory, 'reference.json'), JSON.stringify(reference, null, 2))

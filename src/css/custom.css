@@ -51,42 +51,42 @@
 }
 
 .get > .menu__link::before {
-  content: "get";
+  content: 'get';
   background-color: var(--ifm-color-info-contrast-background);
   color: var(--ifm-color-info-contrast-foreground);
   border-color: var(--ifm-color-info-dark);
 }
 
 .post > .menu__link::before {
-  content: "post";
+  content: 'post';
   background-color: var(--ifm-color-success-contrast-background);
   color: var(--ifm-color-success-contrast-foreground);
   border-color: var(--ifm-color-success-dark);
 }
 
 .delete > .menu__link::before {
-  content: "del";
+  content: 'del';
   background-color: var(--ifm-color-danger-contrast-background);
   color: var(--ifm-color-danger-contrast-foreground);
   border-color: var(--ifm-color-danger-dark);
 }
 
 .put > .menu__link::before {
-  content: "put";
+  content: 'put';
   background-color: var(--ifm-color-warning-contrast-background);
   color: var(--ifm-color-warning-contrast-foreground);
   border-color: var(--ifm-color-warning-dark);
 }
 
 .patch > .menu__link::before {
-  content: "patch";
+  content: 'patch';
   background-color: var(--ifm-color-success-contrast-background);
   color: var(--ifm-color-success-contrast-foreground);
   border-color: var(--ifm-color-success-dark);
 }
 
 .head > .menu__link::before {
-  content: "head";
+  content: 'head';
   background-color: var(--ifm-color-secondary-contrast-background);
   color: var(--ifm-color-secondary-contrast-foreground);
   border-color: var(--ifm-color-secondary-dark);

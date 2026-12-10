@@ -1,9 +1,9 @@
-import type {Config, PluginConfig} from '@docusaurus/types';
-import type * as Preset from '@docusaurus/preset-classic';
+import type { Config, PluginConfig } from '@docusaurus/types'
+import type * as Preset from '@docusaurus/preset-classic'
 
-import {themes as prismThemes} from 'prism-react-renderer';
-import embrCatalogPlugin from './plugins/embr-catalog';
-import {embrDocsPlugins} from './plugins/embr-docs';
+import { themes as prismThemes } from 'prism-react-renderer'
+import embrCatalogPlugin from './plugins/embr-catalog'
+import { embrDocsPlugins } from './plugins/embr-docs'
 const lightCodeTheme = prismThemes.nightOwlLight
 const darkCodeTheme = prismThemes.dracula
 
@@ -43,7 +43,7 @@ const config: Config = {
         sidebarCollapsible: false,
         showLastUpdateAuthor: true,
         showLastUpdateTime: true,
-      }
+      },
     ] satisfies PluginConfig,
     embrCatalogPlugin,
     ...embrDocsPlugins(__dirname),
@@ -57,125 +57,125 @@ const config: Config = {
 
   themes: ['@docusaurus/theme-search-algolia'],
   themeConfig: {
-      navbar: {
-        title: 'Musson Industrial',
-        logo: {
-          alt: 'Musson Industrial Emblem',
-          src: 'https://cdn.mussonindustrial.com/files/public/images/emblem.svg',
-          srcDark: 'https://cdn.mussonindustrial.com/files/public/images/emblem.svg',
-          height: 10,
-          width: 45
+    navbar: {
+      title: 'Musson Industrial',
+      logo: {
+        alt: 'Musson Industrial Emblem',
+        src: 'https://cdn.mussonindustrial.com/files/public/images/emblem.svg',
+        srcDark: 'https://cdn.mussonindustrial.com/files/public/images/emblem.svg',
+        height: 10,
+        width: 45,
       },
-        hideOnScroll: true,
-        items: [
-          {
-            type: 'custom-embrModuleDropdown',
-            position: 'left',
-          },
-          {
-            type: 'custom-embrPlatformDropdown',
-            position: 'right',
-          },
-          {
-            type: 'custom-embrModuleVersionDropdown',
-            position: 'right',
-          },
-          {
-            type: 'search',
-            position: 'right',
-          },
-          {
-            to: '/embr/downloads',
-            label: 'Downloads',
-            position: 'right',
-          },
-          {
-            href: 'https://mussonindustrial.com/contact-us',
-            label: 'Contact Us',
-            position: 'right',
-          }
-        ],
-      },
-      footer: {
-        style: 'light',
-        links: [
-          {
-            title: 'Ignition Modules',
-            items: [
-              {
-                label: 'Embr Charts',
-                to: '/embr/charts/'
-              },
-              {
-                label: 'Embr Periscope',
-                to: '/embr/periscope/'
-              },
-              {
-                label: 'Embr SNMP Drivers',
-                to: '/embr/snmp/'
-              },
-              {
-                label: 'Embr Thermodynamics',
-                to: '/embr/thermo/'
-              }
-            ],
-          },
-          {
-            title: 'Embr',
-            items: [
-              {
-                label: 'Downloads',
-                to: '/embr/downloads'
-              },
-              {
-                label: 'Releases',
-                to: '/embr/releases'
-              }
-            ],
-          },
-          {
-            title: 'More',
-            items: [
-              {
-                label: 'About Us',
-                href: 'https://mussonindustrial.com',
-              },
-              {
-                label: 'GitHub',
-                href: 'https://github.com/mussonindustrial',
-              },
-            ],
-          },
-        ],
-        copyright: `Copyright © ${new Date().getFullYear()} Musson Industrial`,
-      },
-      prism: {
-        theme: lightCodeTheme,
-        darkTheme: darkCodeTheme,
-        additionalLanguages: ['python', 'java'],
-      },
-      docs: {
-        sidebar: {
-          autoCollapseCategories: true,
+      hideOnScroll: true,
+      items: [
+        {
+          type: 'custom-embrModuleDropdown',
+          position: 'left',
         },
+        {
+          type: 'custom-embrPlatformDropdown',
+          position: 'right',
+        },
+        {
+          type: 'custom-embrModuleVersionDropdown',
+          position: 'right',
+        },
+        {
+          type: 'search',
+          position: 'right',
+        },
+        {
+          to: '/embr/downloads',
+          label: 'Downloads',
+          position: 'right',
+        },
+        {
+          href: 'https://mussonindustrial.com/contact-us',
+          label: 'Contact Us',
+          position: 'right',
+        },
+      ],
+    },
+    footer: {
+      style: 'light',
+      links: [
+        {
+          title: 'Ignition Modules',
+          items: [
+            {
+              label: 'Embr Charts',
+              to: '/embr/charts/',
+            },
+            {
+              label: 'Embr Periscope',
+              to: '/embr/periscope/',
+            },
+            {
+              label: 'Embr SNMP Drivers',
+              to: '/embr/snmp/',
+            },
+            {
+              label: 'Embr Thermodynamics',
+              to: '/embr/thermo/',
+            },
+          ],
+        },
+        {
+          title: 'Embr',
+          items: [
+            {
+              label: 'Downloads',
+              to: '/embr/downloads',
+            },
+            {
+              label: 'Releases',
+              to: '/embr/releases',
+            },
+          ],
+        },
+        {
+          title: 'More',
+          items: [
+            {
+              label: 'About Us',
+              href: 'https://mussonindustrial.com',
+            },
+            {
+              label: 'GitHub',
+              href: 'https://github.com/mussonindustrial',
+            },
+          ],
+        },
+      ],
+      copyright: `Copyright © ${new Date().getFullYear()} Musson Industrial`,
+    },
+    prism: {
+      theme: lightCodeTheme,
+      darkTheme: darkCodeTheme,
+      additionalLanguages: ['python', 'java'],
+    },
+    docs: {
+      sidebar: {
+        autoCollapseCategories: true,
       },
-      // announcementBar: {
-      //   id: 'module_trials',
-      //   content:
-      //     'Download the new release of our BarTender Drivers Module!',
-      //   backgroundColor: '#fafbfc',
-      //   textColor: '#091E42',
-      //   isCloseable: true,
-      // },
-      algolia: {
-        appId: '4XIRE6JRF9',
-        apiKey: 'cad4a01f5cf77c06a1e62dc0573cbdd4',
-        indexName: 'mussonindustrial',
-        contextualSearch: true,
-        searchPagePath: 'search',
-        insights: false,
-      },
-    } satisfies Preset.ThemeConfig,
-} satisfies Config;
+    },
+    // announcementBar: {
+    //   id: 'module_trials',
+    //   content:
+    //     'Download the new release of our BarTender Drivers Module!',
+    //   backgroundColor: '#fafbfc',
+    //   textColor: '#091E42',
+    //   isCloseable: true,
+    // },
+    algolia: {
+      appId: '4XIRE6JRF9',
+      apiKey: 'cad4a01f5cf77c06a1e62dc0573cbdd4',
+      indexName: 'mussonindustrial',
+      contextualSearch: true,
+      searchPagePath: 'search',
+      insights: false,
+    },
+  } satisfies Preset.ThemeConfig,
+} satisfies Config
 
-export default config;
+export default config

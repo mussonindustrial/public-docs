@@ -27,9 +27,7 @@ export function toReleasePages(catalog: Catalog, entries: VersionEntry[]): Relea
     date,
     publishedAt,
     lines: lines.map((release) => {
-      const updates = entries.filter(
-        (entry) => entry.line === release.line && entry.firstReleasedOn === date,
-      )
+      const updates = entries.filter((entry) => entry.line === release.line && entry.firstReleasedOn === date)
       const updatedIds = new Set(updates.map((entry) => entry.moduleId))
       return {
         line: release.line,
@@ -41,10 +39,7 @@ export function toReleasePages(catalog: Catalog, entries: VersionEntry[]): Relea
   }))
 }
 
-export function toModuleChangelogPages(
-  catalog: Catalog,
-  entries: VersionEntry[],
-): ModuleChangelogPageData[] {
+export function toModuleChangelogPages(catalog: Catalog, entries: VersionEntry[]): ModuleChangelogPageData[] {
   return catalog.modules.map((module) => ({
     module,
     lines: catalog.lines

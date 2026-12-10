@@ -12,10 +12,7 @@ export function writeDocVersion(
   docSetIds: string[],
 ) {
   const prefix = `${docSet.sourceDirectory}/`
-  const paths = git
-    .run('ls-tree', '-r', '--name-only', version.sourceRef, prefix)
-    .split('\n')
-    .filter(Boolean)
+  const paths = git.run('ls-tree', '-r', '--name-only', version.sourceRef, prefix).split('\n').filter(Boolean)
   const blobs = git.readBlobs(paths.map((path) => `${version.sourceRef}:${path}`))
   for (const path of paths) {
     const relativePath = path.slice(prefix.length)
