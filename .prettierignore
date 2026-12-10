@@ -1,0 +1,7 @@
+build
+generated
+.docusaurus
+/embr-*_versioned_docs
+/embr-*_versioned_sidebars
+/embr-*_versions.json
+package-lock.json
