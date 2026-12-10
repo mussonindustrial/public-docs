@@ -1,3 +1,5 @@
+import { execFileSync } from 'node:child_process'
+
 export type GitHubAsset = {
   name: string
   browser_download_url: string
@@ -34,4 +36,14 @@ async function fetchReleasePage(repository: string, page: number, token?: string
     throw new Error(`GitHub releases request failed (${response.status}): ${url}`)
   }
   return (await response.json()) as GitHubRelease[]
+}
+
+export function resolveGitHubToken(): string | undefined {
+  if (process.env.GITHUB_TOKEN) return process.env.GITHUB_TOKEN
+  try {
+    return execFileSync('gh', ['auth', 'token'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim()
+  } catch {
+    console.warn('No GITHUB_TOKEN and no GitHub CLI login: build previews are skipped')
+    return undefined
+  }
 }

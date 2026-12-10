@@ -35,19 +35,29 @@ npm run build
 
 It then builds the site.
 
-| Command                 | Purpose                                                   |
-| ----------------------- | --------------------------------------------------------- |
-| `npm start`             | Local dev server. Run `npm run embr:generate` once first. |
-| `npm run build`         | Generate Embr content and build for production.           |
-| `npm run serve`         | Serve the production build.                               |
-| `npm run typecheck`     | Type check the site and scripts.                          |
-| `npm run embr:generate` | Regenerate the Embr catalog and docs only.                |
+## Writing Embr Docs
 
-| Variable            | Purpose                                                                                                                                                                           |
-| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `GITHUB_TOKEN`      | Optional. Raises the GitHub API rate limit used to read Embr releases. Required for preview references, which come from Embr build artifacts.                                     |
-| `EMBR_REPOSITORY`   | Optional. Path to a local Embr clone to use instead of fetching one.                                                                                                              |
-| `EMBR_DOCS_PREVIEW` | Optional. Build docs for an Ignition version from a branch instead of its latest release, e.g. `8.3=8.3/docs/move-into-repo`. Preview versions are not indexed by search engines. |
+Clone Embr next to this repo (`../embr`) and run `npm start`. The docs for the Ignition version in the checked-out branch's name (`8.3/...`) come from that checkout's working tree, uncommitted changes included, and the page reloads as you edit them.
+
+Reference pages come from `modules/<id>/build/reference/reference.json`, which the module build writes. Run `./gradlew :modules:<id>:generateModuleReference` in Embr to refresh it without a full build. Without it, they come from the branch's latest build artifact, then from the last release.
+
+Extracted references are cached in `.cache/embr-references`.
+
+| Command                 | Purpose                                               |
+| ----------------------- | ----------------------------------------------------- |
+| `npm start`             | Generate Embr content and start the local dev server. |
+| `npm run build`         | Generate Embr content and build for production.       |
+| `npm run serve`         | Serve the production build.                           |
+| `npm run typecheck`     | Type check the site and scripts.                      |
+| `npm run format`        | Format with Prettier.                                 |
+| `npm run embr:generate` | Regenerate the Embr catalog and docs only.            |
+
+| Variable            | Purpose                                                                                                                                                                                  |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `GITHUB_TOKEN`      | Optional. Raises the GitHub API rate limit used to read Embr releases. Required for preview references, which come from Embr build artifacts. `npm start` falls back to `gh auth token`. |
+| `EMBR_REPOSITORY`   | Optional. Path to a local Embr clone to use instead of fetching one.                                                                                                                     |
+| `EMBR_WORKTREE`     | Optional. Path to the Embr checkout `npm start` previews. Defaults to `../embr`.                                                                                                         |
+| `EMBR_DOCS_PREVIEW` | Optional. Build docs for an Ignition version from a branch instead of its latest release, e.g. `8.3=8.3/docs/move-into-repo`. Preview versions are not indexed by search engines.        |
 
 ## Links
 

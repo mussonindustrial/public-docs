@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "start": "docusaurus start",
+    "start": "node scripts/embr/dev.ts",
     "build": "npm run embr:generate && docusaurus build",
     "serve": "docusaurus serve",
     "clear": "docusaurus clear",
