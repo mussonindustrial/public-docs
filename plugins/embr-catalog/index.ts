@@ -1,5 +1,6 @@
 import type { LoadContext, Plugin } from '@docusaurus/types'
 import type { Catalog } from '../../scripts/embr/types'
+import type { CatalogGlobalData } from '../../src/embr/page-types'
 import { embrRoutes } from '../../src/embr/routes'
 import { readCatalog } from './catalog-file'
 import {
@@ -31,6 +32,10 @@ export default function embrCatalogPlugin(context: LoadContext): Plugin<Catalog>
           modules: { data: dataPath },
         })
       }
+
+      actions.setGlobalData({
+        latestReleases: catalog.lines.map((line) => catalog.releases.find((release) => release.line === line)!),
+      } satisfies CatalogGlobalData)
 
       const entries = buildVersionEntries(catalog)
       await addPage(embrRoutes.downloads, 'DownloadsPage', toDownloadsPage(catalog))

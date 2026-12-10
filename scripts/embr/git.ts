@@ -2,6 +2,7 @@ import { execFileSync } from 'node:child_process'
 
 export type Git = {
   run: (...args: string[]) => string
+  readBlobs: (specs: string[]) => Map<string, Buffer | null>
   readFiles: (specs: string[]) => Map<string, string | null>
 }
 
@@ -11,7 +12,7 @@ export function createGit(repository: string): Git {
   const run = (...args: string[]) =>
     execFileSync('git', ['-C', repository, ...args], { encoding: 'utf8', maxBuffer })
 
-  const readFiles = (specs: string[]) => {
+  const readBlobs = (specs: string[]) => {
     const output = execFileSync('git', ['-C', repository, 'cat-file', '--batch'], {
       input: specs.join('\n') + '\n',
       maxBuffer,
@@ -19,23 +20,26 @@ export function createGit(repository: string): Git {
     return parseCatFileBatch(specs, output)
   }
 
-  return { run, readFiles }
+  const readFiles = (specs: string[]) =>
+    new Map([...readBlobs(specs)].map(([spec, blob]) => [spec, blob?.toString('utf8') ?? null]))
+
+  return { run, readBlobs, readFiles }
 }
 
 function parseCatFileBatch(specs: string[], output: Buffer) {
-  const files = new Map<string, string | null>()
+  const blobs = new Map<string, Buffer | null>()
   let offset = 0
   for (const spec of specs) {
     const headerEnd = output.indexOf(0x0a, offset)
     const header = output.subarray(offset, headerEnd).toString('utf8')
     offset = headerEnd + 1
     if (header.endsWith(' missing') || header.endsWith(' ambiguous')) {
-      files.set(spec, null)
+      blobs.set(spec, null)
       continue
     }
     const size = Number(header.split(' ')[2])
-    files.set(spec, output.subarray(offset, offset + size).toString('utf8'))
+    blobs.set(spec, output.subarray(offset, offset + size))
     offset += size + 1
   }
-  return files
+  return blobs
 }

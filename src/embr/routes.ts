@@ -4,7 +4,8 @@ export const embrRoutes = {
   release: (date: string) => `/embr/releases/${date}`,
   moduleChangelog: (moduleId: string) => `/embr/${moduleId}/changelog`,
   moduleVersion: (moduleId: string, line: string, version: string) =>
-    `/embr/${moduleId}/changelog?line=${line}#${versionAnchor(version)}`,
+    `/embr/${moduleId}/changelog?line=${line}#${versionAnchor(line, version)}`,
 }
 
-export const versionAnchor = (version: string) => `v${version.replaceAll('.', '-')}`
+export const versionAnchor = (line: string, version: string) =>
+  `ignition-${line}-v${version}`.replaceAll('.', '-')

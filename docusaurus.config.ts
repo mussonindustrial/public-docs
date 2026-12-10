@@ -3,6 +3,7 @@ import type * as Preset from '@docusaurus/preset-classic';
 
 import {themes as prismThemes} from 'prism-react-renderer';
 import embrCatalogPlugin from './plugins/embr-catalog';
+import {embrDocsPlugins} from './plugins/embr-docs';
 const lightCodeTheme = prismThemes.nightOwlLight
 const darkCodeTheme = prismThemes.dracula
 
@@ -55,6 +56,7 @@ const config: Config = {
       }
     ],
     embrCatalogPlugin,
+    ...embrDocsPlugins(__dirname),
     [
       '@docusaurus/theme-classic',
       {
@@ -98,6 +100,10 @@ const config: Config = {
                 to: 'ignition/embr-thermodynamics'
               }
             ],
+          },
+          {
+            type: 'custom-embrVersionDropdown',
+            position: 'right',
           },
           {
             type: 'search',

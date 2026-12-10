@@ -4,11 +4,13 @@ import MDXComponents from '@theme-original/MDXComponents';
 import APITable from '@site/src/components/APITable';
 import Button from '@site/src/components/Button';
 import DocCardList from '@theme/DocCardList';
+import ModuleDownload from '@site/src/embr/components/ModuleDownload';
 
 export default {
   // Reusing the default mapping
   ...MDXComponents,
   APITable,
   Button,
-  DocCardList
+  DocCardList,
+  ModuleDownload
 };

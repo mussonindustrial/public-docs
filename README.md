@@ -25,20 +25,25 @@ npm install
 npm run build
 ```
 
-`npm run build` fetches the [Embr](https://github.com/mussonindustrial/embr) repository into `generated/embr.git`, builds the release catalog behind the Embr downloads, releases and changelog pages, then builds the site.
+`npm run build` fetches the [Embr](https://github.com/mussonindustrial/embr) repository into `generated/embr.git` and generates, from its release tags:
+- the release catalog behind the Embr downloads, releases and changelog pages, and
+- the Embr docs, one version per Ignition version, taken from the latest release's `modules/<id>/docs` and `docs/core` folders.
+
+It then builds the site.
 
 | Command | Purpose |
 | -- | -- |
-| `npm start` | Local dev server. Run `npm run embr:catalog` once first. |
-| `npm run build` | Release catalog and production build. |
+| `npm start` | Local dev server. Run `npm run embr:generate` once first. |
+| `npm run build` | Generate Embr content and build for production. |
 | `npm run serve` | Serve the production build. |
 | `npm run typecheck` | Type check the site and scripts. |
-| `npm run embr:catalog` | Rebuild the release catalog only. |
+| `npm run embr:generate` | Regenerate the Embr catalog and docs only. |
 
 | Variable | Purpose |
 | -- | -- |
 | `GITHUB_TOKEN` | Optional. Raises the GitHub API rate limit used to read Embr releases. |
 | `EMBR_REPOSITORY` | Optional. Path to a local Embr clone to use instead of fetching one. |
+| `EMBR_DOCS_PREVIEW` | Optional. Build docs for an Ignition version from a branch instead of its latest release, e.g. `8.3=8.3/docs/move-into-repo`. Preview versions are not indexed by search engines. |
 
 ## Links
 -   [Musson Industrial](https://mussonindustrial.com/)

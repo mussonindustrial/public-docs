@@ -68,3 +68,7 @@ export type ModuleChangelogPageData = {
   module: ModuleSummary
   lines: ModuleLineHistory[]
 }
+
+export type CatalogGlobalData = {
+  latestReleases: Release[]
+}

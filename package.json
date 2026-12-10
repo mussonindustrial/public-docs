@@ -4,11 +4,11 @@
   "private": true,
   "scripts": {
     "start": "docusaurus start",
-    "build": "npm run embr:catalog && docusaurus build",
+    "build": "npm run embr:generate && docusaurus build",
     "serve": "docusaurus serve",
     "clear": "docusaurus clear",
     "typecheck": "tsc --noEmit",
-    "embr:catalog": "node scripts/embr/build-catalog.ts"
+    "embr:generate": "node scripts/embr/generate.ts"
   },
   "dependencies": {
     "@docusaurus/core": "^3.10.2",

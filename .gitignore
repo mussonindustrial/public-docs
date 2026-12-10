@@ -132,3 +132,6 @@ build
 
 # Generated
 generated
+/embr-*_versioned_docs
+/embr-*_versioned_sidebars
+/embr-*_versions.json

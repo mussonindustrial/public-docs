@@ -1,4 +1,5 @@
 import Link from '@docusaurus/Link'
+import useBrokenLinks from '@docusaurus/useBrokenLinks'
 import { formatPublishedDate } from '../format'
 import type { VersionBump, VersionEntry } from '../page-types'
 import { embrRoutes, versionAnchor } from '../routes'
@@ -19,8 +20,10 @@ type VersionEntryCardProps = {
 
 export function VersionEntryCard({ entry, title }: VersionEntryCardProps) {
   const badge = bumpBadges[entry.bump]
+  const anchor = versionAnchor(entry.line, entry.version)
+  useBrokenLinks().collectAnchor(anchor)
   return (
-    <section id={versionAnchor(entry.version)} className={`${styles.entry} ${styles[entry.bump] ?? ''}`}>
+    <section id={anchor} className={`${styles.entry} ${styles[entry.bump] ?? ''}`}>
       <div className={styles.header}>
         <h3>{title}</h3>
         <span className={`badge ${badge.className}`}>{badge.label}</span>
