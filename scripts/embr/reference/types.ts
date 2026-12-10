@@ -46,4 +46,43 @@ export type ModuleReference = {
     requiredIgnitionVersion: string
   }
   components: ComponentReference[]
+  scriptModules?: ScriptModuleReference[]
+  expressionFunctions?: ExpressionFunctionReference[]
+}
+
+export type ExpressionFunctionReference = {
+  name: string
+  category: string
+  arguments: string
+  description: string | null
+  parameters: { name: string; description: string | null }[]
+  returns: string | null
+  scopes: string[]
+}
+
+export type ScriptParameterReference = {
+  name: string
+  type: string | null
+  description: string | null
+  optional: boolean
+  default: string | null
+}
+
+export type ScriptFunctionReference = {
+  name: string
+  description: string | null
+  parameters: ScriptParameterReference[]
+  returns: { type: string; description: string | null } | null
+  deprecation: string | null
+}
+
+export type ScriptModuleReference = {
+  path: string
+  scopes: string[]
+  functions: ScriptFunctionReference[]
+}
+
+export type ScriptFunctionPageData = ScriptFunctionReference & {
+  module: string
+  scopes: string[]
 }

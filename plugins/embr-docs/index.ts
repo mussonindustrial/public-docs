@@ -2,7 +2,7 @@ import type { Plugin, PluginConfig } from '@docusaurus/types'
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import type { DocSetManifest, DocVersion } from '../../scripts/embr/docs/types'
-import { remarkComponentReference } from './remark-component-reference'
+import { remarkReference } from './remark-reference'
 
 const manifestPath = 'generated/embr/docs.json'
 const embrRepository = 'https://github.com/mussonindustrial/embr'
@@ -35,7 +35,7 @@ function docSetPlugin(docSet: DocSetManifest): PluginConfig {
       editUrl: ({ version, docPath }: { version: string; docPath: string }) =>
         editUrl(docSet, versionsByName.get(version)!, docPath),
       sidebarCollapsible: true,
-      remarkPlugins: [remarkComponentReference],
+      remarkPlugins: [remarkReference],
     },
   ]
 }

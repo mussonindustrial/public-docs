@@ -8,6 +8,8 @@ import ModuleDownload from '@site/src/embr/components/ModuleDownload';
 import ComponentProperties from '@site/src/embr/components/ComponentReference/ComponentProperties';
 import ComponentEvents from '@site/src/embr/components/ComponentReference/ComponentEvents';
 import ComponentVariants from '@site/src/embr/components/ComponentReference/ComponentVariants';
+import ScriptFunction from '@site/src/embr/components/ScriptFunction';
+import ExpressionFunction from '@site/src/embr/components/ExpressionFunction';
 
 export default {
   // Reusing the default mapping
@@ -18,5 +20,7 @@ export default {
   ModuleDownload,
   ComponentProperties,
   ComponentEvents,
-  ComponentVariants
+  ComponentVariants,
+  ScriptFunction,
+  ExpressionFunction
 };

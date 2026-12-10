@@ -1,0 +1,13 @@
+.table {
+  display: table;
+  width: 100%;
+  font-size: 0.875rem;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.meta {
+  color: var(--ifm-color-emphasis-700);
+}
