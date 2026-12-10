@@ -1,7 +1,9 @@
 import ComponentTypes from '@theme-original/NavbarItem/ComponentTypes'
-import EmbrVersionDropdown from './EmbrVersionDropdown'
+import EmbrModuleVersionDropdown from './EmbrModuleVersionDropdown'
+import EmbrPlatformDropdown from './EmbrPlatformDropdown'
 
 export default {
   ...ComponentTypes,
-  'custom-embrVersionDropdown': EmbrVersionDropdown,
+  'custom-embrPlatformDropdown': EmbrPlatformDropdown,
+  'custom-embrModuleVersionDropdown': EmbrModuleVersionDropdown,
 }

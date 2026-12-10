@@ -103,7 +103,11 @@ const config: Config = {
             ],
           },
           {
-            type: 'custom-embrVersionDropdown',
+            type: 'custom-embrPlatformDropdown',
+            position: 'right',
+          },
+          {
+            type: 'custom-embrModuleVersionDropdown',
             position: 'right',
           },
           {

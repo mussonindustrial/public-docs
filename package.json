@@ -8,7 +8,8 @@
     "serve": "docusaurus serve",
     "clear": "docusaurus clear",
     "typecheck": "tsc --noEmit",
-    "embr:generate": "node scripts/embr/generate.ts"
+    "embr:generate": "node scripts/embr/generate.ts",
+    "test": "node --test \"scripts/**/*.test.ts\""
   },
   "dependencies": {
     "@docusaurus/core": "^3.10.2",

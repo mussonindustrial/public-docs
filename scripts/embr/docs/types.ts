@@ -5,10 +5,14 @@ export type DocSet = {
 }
 
 export type DocVersion = {
+  name: string
+  path: string
   line: string
   label: string
+  moduleVersions: string[]
   sourceRef: string
   editBranch: string
+  latest: boolean
   preview: boolean
 }
 

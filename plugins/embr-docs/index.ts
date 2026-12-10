@@ -1,4 +1,4 @@
-import type { PluginConfig } from '@docusaurus/types'
+import type { Plugin, PluginConfig } from '@docusaurus/types'
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import type { DocSetManifest, DocVersion } from '../../scripts/embr/docs/types'
@@ -7,20 +7,35 @@ const manifestPath = 'generated/embr/docs.json'
 const embrRepository = 'https://github.com/mussonindustrial/embr'
 
 export function embrDocsPlugins(siteDir: string): PluginConfig[] {
-  return readManifest(siteDir).map((docSet) => [
+  const manifest = readManifest(siteDir)
+  return [docsManifestPlugin(manifest), ...manifest.map(docSetPlugin)]
+}
+
+function docsManifestPlugin(manifest: DocSetManifest[]): PluginConfig {
+  return (): Plugin => ({
+    name: 'embr-docs-manifest',
+    async contentLoaded({ actions }) {
+      actions.setGlobalData(manifest)
+    },
+  })
+}
+
+function docSetPlugin(docSet: DocSetManifest): PluginConfig {
+  const versionsByName = new Map(docSet.versions.map((version) => [version.name, version]))
+  return [
     '@docusaurus/plugin-content-docs',
     {
       id: docSet.pluginId,
       path: join(manifestPath, '..'),
       routeBasePath: `embr/${docSet.id}`,
       includeCurrentVersion: false,
-      lastVersion: docSet.versions[0].line,
-      versions: Object.fromEntries(docSet.versions.map((version) => [version.line, versionOptions(version)])),
+      lastVersion: docSet.versions[0].name,
+      versions: Object.fromEntries(docSet.versions.map((version) => [version.name, versionOptions(version)])),
       editUrl: ({ version, docPath }: { version: string; docPath: string }) =>
-        editUrl(docSet, docSet.versions.find((candidate) => candidate.line === version)!, docPath),
+        editUrl(docSet, versionsByName.get(version)!, docPath),
       sidebarCollapsible: true,
     },
-  ])
+  ]
 }
 
 function readManifest(siteDir: string): DocSetManifest[] {
@@ -34,9 +49,9 @@ function readManifest(siteDir: string): DocSetManifest[] {
 function versionOptions(version: DocVersion) {
   return {
     label: version.label,
-    path: version.line,
+    path: version.path,
     banner: 'none' as const,
-    noIndex: version.preview,
+    noIndex: version.preview || !version.latest,
   }
 }
 
