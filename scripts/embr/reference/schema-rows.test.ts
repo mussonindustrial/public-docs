@@ -49,3 +49,16 @@ test('a reference to a missing definition is labelled with its name', () => {
   const [row] = flattenSchema({ properties: { breakpointsBase: { $ref: '#/$defs/breakpoint_base' } } })
   assert.equal(row.type, 'breakpoint_base')
 })
+
+test('a path selects a nested schema and depth limits the rows', () => {
+  const schema = {
+    properties: {
+      instances: { type: 'array', items: { $ref: '#/$defs/instance' } },
+      instanceCommon: { $ref: '#/$defs/instance', description: 'Shared.' },
+    },
+    $defs: { instance: { type: 'object', description: 'Instance.', properties: { viewPath: { type: 'string' }, viewPosition: { type: 'object', properties: { grow: { type: 'number' } } } } } },
+  }
+  assert.deepEqual(flattenSchema(schema, { path: 'instances[]' }).map((row) => row.path), ['viewPath', 'viewPosition', 'viewPosition.grow'])
+  assert.deepEqual(flattenSchema(schema, { path: 'instanceCommon', depth: 1 }).map((row) => row.path), ['viewPath', 'viewPosition'])
+  assert.equal(flattenSchema(schema, { depth: 1 })[1].description, 'Shared.')
+})

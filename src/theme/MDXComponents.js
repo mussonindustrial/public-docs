@@ -5,7 +5,9 @@ import APITable from '@site/src/components/APITable';
 import Button from '@site/src/components/Button';
 import DocCardList from '@theme/DocCardList';
 import ModuleDownload from '@site/src/embr/components/ModuleDownload';
-import ComponentReference from '@site/src/embr/components/ComponentReference';
+import ComponentProperties from '@site/src/embr/components/ComponentReference/ComponentProperties';
+import ComponentEvents from '@site/src/embr/components/ComponentReference/ComponentEvents';
+import ComponentVariants from '@site/src/embr/components/ComponentReference/ComponentVariants';
 
 export default {
   // Reusing the default mapping
@@ -14,5 +16,7 @@ export default {
   Button,
   DocCardList,
   ModuleDownload,
-  ComponentReference
+  ComponentProperties,
+  ComponentEvents,
+  ComponentVariants
 };

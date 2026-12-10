@@ -10,14 +10,37 @@ export type SchemaRow = {
   enumValues: string[]
 }
 
-const maxDepth = 3
-const maxDefaultLength = 40
-
-export function flattenSchema(root: JsonSchema): SchemaRow[] {
-  return propertyRows(root, root, '', 0, new Set())
+export type SchemaSelection = {
+  path?: string
+  depth?: number
 }
 
-function propertyRows(root: JsonSchema, schema: JsonSchema, parentPath: string, depth: number, seenRefs: Set<string>): SchemaRow[] {
+const defaultDepth = 3
+const maxDefaultLength = 40
+
+export function flattenSchema(root: JsonSchema, { path, depth = defaultDepth }: SchemaSelection = {}): SchemaRow[] {
+  const selected = path ? selectSchema(root, path) : root
+  return propertyRows(root, selected, '', 0, depth, new Set())
+}
+
+function selectSchema(root: JsonSchema, path: string): JsonSchema {
+  return path.split('.').reduce((schema, segment) => {
+    const name = segment.replace(/\[\]$/, '')
+    const property = resolve(root, schema).properties?.[name]
+    if (!property) throw new Error(`Schema has no property ${path}`)
+    const resolved = resolve(root, property)
+    return segment.endsWith('[]') && resolved.items ? resolve(root, resolved.items) : resolved
+  }, root)
+}
+
+function propertyRows(
+  root: JsonSchema,
+  schema: JsonSchema,
+  parentPath: string,
+  depth: number,
+  maxDepth: number,
+  seenRefs: Set<string>,
+): SchemaRow[] {
   const resolved = resolve(root, schema)
   return Object.entries(resolved.properties ?? {}).flatMap(([name, property]) => {
     const path = parentPath ? `${parentPath}.${name}` : name
@@ -27,14 +50,14 @@ function propertyRows(root: JsonSchema, schema: JsonSchema, parentPath: string, 
       name,
       depth,
       type: typeLabel(root, property),
-      description: target.description ?? property.description ?? null,
+      description: property.description ?? target.description ?? null,
       defaultValue: defaultLabel(property.default ?? target.default),
       enumValues: (target.enum ?? []).map((value) => JSON.stringify(value)),
     }
     if (depth + 1 >= maxDepth || (property.$ref && seenRefs.has(property.$ref))) return [row]
     const nextSeen = property.$ref ? new Set([...seenRefs, property.$ref]) : seenRefs
     const child = nestedObject(root, target)
-    return [row, ...(child ? propertyRows(root, child.schema, `${path}${child.suffix}`, depth + 1, nextSeen) : [])]
+    return [row, ...(child ? propertyRows(root, child.schema, `${path}${child.suffix}`, depth + 1, maxDepth, nextSeen) : [])]
   })
 }
 

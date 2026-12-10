@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 const markdownFile = /\.mdx?$/
-const componentReferenceTag = /<ComponentReference\s+id="([^"]+)"/g
+const componentReferenceTag = /<Component(?:Properties|Events|Variants)\s+id="([^"]+)"/g
 
 export function findClaimedComponents(docsDirectory: string): Set<string> {
   const claimed = new Set<string>()

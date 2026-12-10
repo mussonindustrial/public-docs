@@ -1,11 +1,16 @@
-import { flattenSchema } from '../../../../scripts/embr/reference/schema-rows'
+import { flattenSchema, type SchemaSelection } from '../../../../scripts/embr/reference/schema-rows'
 import type { JsonSchema } from '../../../../scripts/embr/reference/types'
 import styles from './styles.module.css'
 
 const indentPerDepth = 1.25
 
-export function PropertyTable({ schema }: { schema: JsonSchema }) {
-  const rows = flattenSchema(schema)
+type PropertyTableProps = {
+  schema: JsonSchema
+  selection?: SchemaSelection
+}
+
+export function PropertyTable({ schema, selection }: PropertyTableProps) {
+  const rows = flattenSchema(schema, selection)
   if (rows.length === 0) return null
   return (
     <table className={styles.table}>
@@ -26,12 +31,12 @@ export function PropertyTable({ schema }: { schema: JsonSchema }) {
             <td className={styles.type}>
               <code>{row.type}</code>
             </td>
-            <td>{row.defaultValue && <code>{row.defaultValue}</code>}</td>
+            <td className={styles.default}>{row.defaultValue && <code>{row.defaultValue}</code>}</td>
             <td>
               {row.description}
               {row.enumValues.length > 0 && (
                 <div className={styles.values}>
-                  One of {row.enumValues.map((value) => <code key={value}>{value}</code>).reduce((list, value) => [...list, ', ', value], [] as React.ReactNode[]).slice(1)}
+                  One of <EnumValues values={row.enumValues} />
                 </div>
               )}
             </td>
@@ -40,4 +45,13 @@ export function PropertyTable({ schema }: { schema: JsonSchema }) {
       </tbody>
     </table>
   )
+}
+
+function EnumValues({ values }: { values: string[] }) {
+  return values.map((value, index) => (
+    <span key={value}>
+      {index > 0 && ', '}
+      <code>{value}</code>
+    </span>
+  ))
 }

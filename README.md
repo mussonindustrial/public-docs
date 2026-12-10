@@ -28,7 +28,7 @@ npm run build
 `npm run build` fetches the [Embr](https://github.com/mussonindustrial/embr) repository into `generated/embr.git` and generates, from its release tags:
 - the release catalog behind the Embr downloads, releases and changelog pages, and
 - the Embr docs, one version per Ignition version, taken from the latest release's `modules/<id>/docs` and `docs/core` folders, and
-- each module's component reference, read from `doc/reference.json` in its released `.modl` (or its pull request build, for previews). `<ComponentReference id="..." />` renders it in a page; components no page covers get a generated page.
+- each module's component reference, read from `doc/reference.json` in its released `.modl` (or its pull request build, for previews). `<ComponentProperties id="..." />`, `<ComponentEvents id="..." />` and `<ComponentVariants id="..." />` render it in a page, and components no page covers get a generated page under Components.
 
 It then builds the site.
 

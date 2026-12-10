@@ -10,13 +10,14 @@ type JsxElement = Node & { name: string | null; attributes: JsxAttribute[] }
 type VFile = { path: string }
 
 const versionDirectoryPattern = /^(.*_versioned_docs\/version-[^/]+)\//
-const componentTag = 'ComponentReference'
+const referenceTags = new Set(['ComponentProperties', 'ComponentEvents', 'ComponentVariants'])
 
 export function remarkComponentReference() {
   return (tree: Node, file: VFile) => {
     const versionDirectory = versionDirectoryPattern.exec(toPosixPath(file.path))?.[1]
     if (!versionDirectory) return
 
+    const identifiers = new Map<string, string>()
     const imports: Node[] = []
     visitComponentReferences(tree, (element) => {
       const id = element.attributes.find((attribute) => attribute.name === 'id')?.value
@@ -25,16 +26,19 @@ export function remarkComponentReference() {
         element.attributes.push(expressionAttribute('component', { type: 'Literal', value: null, raw: 'null' }))
         return
       }
-      const identifier = `componentReference${imports.length}`
-      imports.push(defaultImport(identifier, referencePath))
-      element.attributes.push(expressionAttribute('component', { type: 'Identifier', name: identifier }))
+      if (!identifiers.has(referencePath)) {
+        const identifier = `componentReference${identifiers.size}`
+        identifiers.set(referencePath, identifier)
+        imports.push(defaultImport(identifier, referencePath))
+      }
+      element.attributes.push(expressionAttribute('component', { type: 'Identifier', name: identifiers.get(referencePath)! }))
     })
     tree.children = [...imports, ...(tree.children ?? [])]
   }
 }
 
 function visitComponentReferences(node: Node, visit: (element: JsxElement) => void) {
-  if (node.type === 'mdxJsxFlowElement' && (node as JsxElement).name === componentTag) visit(node as JsxElement)
+  if (node.type === 'mdxJsxFlowElement' && referenceTags.has((node as JsxElement).name ?? '')) visit(node as JsxElement)
   for (const child of node.children ?? []) visitComponentReferences(child, visit)
 }
 

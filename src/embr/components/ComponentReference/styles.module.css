@@ -13,6 +13,10 @@
   color: var(--ifm-color-emphasis-700);
 }
 
+.default {
+  white-space: nowrap;
+}
+
 .values {
   margin-top: 0.25rem;
   color: var(--ifm-color-emphasis-700);
