@@ -1,0 +1,35 @@
+.entry {
+  border-left: 3px solid var(--ifm-color-emphasis-300);
+  padding: 0.25rem 0 0.5rem 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.major {
+  border-left-color: var(--ifm-color-danger);
+}
+
+.minor {
+  border-left-color: var(--ifm-color-primary);
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: baseline;
+  margin-bottom: 0.5rem;
+}
+
+.header h3 {
+  margin: 0;
+}
+
+.meta {
+  color: var(--ifm-color-emphasis-700);
+  font-size: 0.875rem;
+}
+
+.empty {
+  color: var(--ifm-color-emphasis-700);
+  font-style: italic;
+}

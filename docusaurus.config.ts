@@ -2,6 +2,7 @@ import type {Config, PluginConfig} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 
 import {themes as prismThemes} from 'prism-react-renderer';
+import embrCatalogPlugin from './plugins/embr-catalog';
 const lightCodeTheme = prismThemes.nightOwlLight
 const darkCodeTheme = prismThemes.dracula
 
@@ -53,6 +54,7 @@ const config: Config = {
         showLastUpdateTime: true,
       }
     ],
+    embrCatalogPlugin,
     [
       '@docusaurus/theme-classic',
       {
@@ -102,7 +104,7 @@ const config: Config = {
             position: 'right',
           },
           {
-            href: 'https://github.com/mussonindustrial/embr/releases',
+            to: '/embr/downloads',
             label: 'Downloads',
             position: 'right',
           },
@@ -130,6 +132,19 @@ const config: Config = {
               {
                 label: 'Embr Thermodynamics',
                 to: 'ignition/embr-thermodynamics'
+              }
+            ],
+          },
+          {
+            title: 'Embr',
+            items: [
+              {
+                label: 'Downloads',
+                to: '/embr/downloads'
+              },
+              {
+                label: 'Releases',
+                to: '/embr/releases'
               }
             ],
           },

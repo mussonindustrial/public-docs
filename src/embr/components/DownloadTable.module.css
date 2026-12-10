@@ -1,0 +1,26 @@
+.table {
+  display: table;
+  width: 100%;
+}
+
+.version {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.checksum summary {
+  cursor: pointer;
+  color: var(--ifm-color-emphasis-700);
+  font-size: 0.85rem;
+}
+
+.checksum code {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.75rem;
+  word-break: break-all;
+}
+
+.download {
+  white-space: nowrap;
+}
