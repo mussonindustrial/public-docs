@@ -48,6 +48,7 @@ export type ModuleReference = {
   components: ComponentReference[]
   scriptModules?: ScriptModuleReference[]
   expressionFunctions?: ExpressionFunctionReference[]
+  javascript?: unknown
 }
 
 export type ExpressionFunctionReference = {

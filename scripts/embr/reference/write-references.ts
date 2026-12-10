@@ -4,6 +4,7 @@ import { coreDocSet } from '../docs/doc-sets.ts'
 import type { DocSetManifest, DocVersion } from '../docs/types.ts'
 import { writeComponentPages } from './component-pages.ts'
 import { writeExpressionPages } from './expression-pages.ts'
+import { writeJavaScriptPages } from './javascript-pages.ts'
 import { fetchModuleReference, type ReferenceSources } from './reference-sources.ts'
 import { writeScriptPages } from './script-pages.ts'
 import type { ModuleReference } from './types.ts'
@@ -17,6 +18,7 @@ export async function writeReferences(sources: ReferenceSources, docSets: DocSet
       writeComponentPages(versionDirectory, reference)
       writeScriptPages(versionDirectory, reference)
       writeExpressionPages(versionDirectory, reference)
+      await writeJavaScriptPages(versionDirectory, reference)
       publishReference(siteDirectory, docSet, version, reference)
       const scriptModules = reference.scriptModules?.length ?? 0
       const expressionFunctions = reference.expressionFunctions?.length ?? 0
